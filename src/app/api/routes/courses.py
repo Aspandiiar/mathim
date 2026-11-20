@@ -1,79 +1,70 @@
-from fastapi import APIRouter, status
 
+from fastapi import APIRouter, Depends, Response, status
+from sqlalchemy.orm import Session
+
+from app.db.database import get_db
 from app.schemas.course import (
     CourseCreate,
     CourseUpdate,
-    CourseResponse
+    CourseResponse,
 )
-
 from app.services import course_service
 
 
 router = APIRouter(
     prefix="/courses",
-    tags=["Courses"]
+    tags=["Courses"],
 )
 
 
 @router.get("/", response_model=list[CourseResponse])
-async def get_courses():
-
-    return course_service.get_all_courses()
+def get_courses(db: Session = Depends(get_db)):
+    return course_service.get_all_courses(db)
 
 
 @router.get("/{course_id}", response_model=CourseResponse)
-async def get_course(course_id: int):
-
-    return course_service.get_course(course_id)
+def get_course(
+    course_id: int,
+    db: Session = Depends(get_db),
+):
+    return course_service.get_course(db, course_id)
 
 
 @router.post(
     "/",
     response_model=CourseResponse,
-    status_code=status.HTTP_201_CREATED
+    status_code=status.HTTP_201_CREATED,
 )
-async def create_course(course: CourseCreate):
-
-    return course_service.create_course(
-        course.model_dump()
-    )
+def create_course(
+    course: CourseCreate,
+    db: Session = Depends(get_db),
+):
+    return course_service.create_course(db, course)
 
 
 @router.patch(
     "/{course_id}",
-    response_model=CourseResponse
+    response_model=CourseResponse,
 )
-async def update_course(
+def update_course(
     course_id: int,
-    course: CourseUpdate
+    course: CourseUpdate,
+    db: Session = Depends(get_db),
 ):
-
-    updates = course.model_dump(exclude_unset=True)
-
-    if not updates:
-        from fastapi import HTTPException
-        raise HTTPException(
-            status_code=422,
-            detail="At least one field must be provided"
-        )
-
-    if any(value is None for value in updates.values()):
-        from fastapi import HTTPException
-        raise HTTPException(
-            status_code=422,
-            detail="Fields cannot be null"
-        )
-
     return course_service.update_course(
+        db,
         course_id,
-        updates
+        course,
     )
 
 
 @router.delete(
     "/{course_id}",
-    status_code=status.HTTP_204_NO_CONTENT
+    status_code=status.HTTP_204_NO_CONTENT,
 )
-async def delete_course(course_id: int):
-
-    course_service.delete_course(course_id)
+def delete_course(
+    course_id: int,
+    db: Session = Depends(get_db),
+):
+    course_service.delete_course(db, course_id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
