@@ -17,7 +17,7 @@ sys.path.insert(0, str(SRC_DIR))
 # Import application configuration and models
 from app.core.config import settings
 from app.db.base import Base
-from app.models import Course, Lesson
+from app.models import User, Job
 
 
 # Alembic configuration

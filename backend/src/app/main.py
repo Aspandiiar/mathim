@@ -1,8 +1,8 @@
-
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import courses
-
+from app.core.config import settings
+from app.api.routes import auth, jobs
 
 app = FastAPI(
     title="Mathim API",
@@ -10,11 +10,18 @@ app = FastAPI(
     version="1.0.0",
 )
 
-app.include_router(courses.router)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[settings.frontend_origin],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(auth.router)
+app.include_router(jobs.router)
 
 
 @app.get("/")
 async def root():
-    return {
-        "message": "Welcome to Mathim API"
-    }
+    return {"message": "Welcome to Mathim API"}

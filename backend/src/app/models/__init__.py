@@ -1,4 +1,2 @@
-from app.models.course import Course
-from app.models.lesson import Lesson
-
-__all__ = ["Course", "Lesson"]
+from app.models.user import User
+from app.models.job import Job
