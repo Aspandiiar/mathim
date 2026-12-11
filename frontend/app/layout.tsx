@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
+import { Suspense } from 'react'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import { ThemeProvider } from '@/components/theme-provider'
 import { SiteHeader } from '@/components/site-header'
 import { Toaster } from '@/components/ui/sonner'
@@ -10,8 +11,8 @@ import './globals.css'
 
 import { AuthProvider } from '@/components/auth/auth-provider'
 
-const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
-const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
+const geistSans = localFont({ src: '../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2', variable: '--font-geist-sans' })
+const geistMono = localFont({ src: '../node_modules/next/dist/next-devtools/server/font/geist-mono-latin.woff2', variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
   title: {
@@ -20,15 +21,7 @@ export const metadata: Metadata = {
   },
   description:
     'Describe a math topic and Mathim turns it into an animated explainer video, rendered with Manim.',
-  generator: 'v0.app',
-  icons: {
-    icon: [
-      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-    ],
-    apple: '/apple-icon.png',
-  },
+
 }
 
 export const viewport: Viewport = {
@@ -67,7 +60,7 @@ return (
               Skip to content
             </a>
 
-            <SiteHeader />
+            <Suspense fallback={<div className="h-14" />}><SiteHeader /></Suspense>
 
             <main
               id="main"

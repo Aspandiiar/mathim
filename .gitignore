@@ -30,3 +30,7 @@ build/
 
 # Logs
 *.log
+
+backend/outputs/
+*.mp4
+.demo/

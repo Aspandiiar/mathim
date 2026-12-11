@@ -6,6 +6,7 @@ export const STATUS_LABELS: Record<JobStatus, string> = {
   coding: 'Writing code',
   rendering: 'Rendering',
   fixing: 'Fixing errors',
+  uploading: 'Uploading video',
   done: 'Done',
   failed: 'Failed',
 }

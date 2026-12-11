@@ -1,0 +1,6 @@
+.env*
+.git
+.venv
+outputs
+**/__pycache__
+*.mp4

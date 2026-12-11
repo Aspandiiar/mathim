@@ -48,7 +48,9 @@ export default function RegisterPage() {
       router.push('/login')
     } catch (err) {
       if (err instanceof ApiError) {
-        if (err.status === 409) {
+        if (err.status === 403 || err.status === 429) {
+          setError(err.message)
+        } else if (err.status === 409) {
           setError('An account with this email already exists')
         } else if (err.status === 422) {
           setError('Please enter a valid email and password')

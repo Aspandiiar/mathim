@@ -3,11 +3,12 @@
 import useSWR from 'swr'
 import { listJobs, isTerminal, type Job } from '@/lib/api'
 
-export const JOBS_KEY = 'jobs'
+import { useAuth } from '@/components/auth/auth-provider'
 
 export function useJobs() {
-  const { data, error, isLoading, mutate } = useSWR<Job[]>(JOBS_KEY, listJobs, {
-    refreshInterval: (latest:any) => (latest?.some((j:any) => !isTerminal(j.status)) ? 4000 : 0),
+  const { user } = useAuth()
+  const { data, error, isLoading, mutate } = useSWR<Job[]>(user ? ['jobs', user.id] : null, listJobs, {
+    refreshInterval: (latest) => (latest?.some((j) => !isTerminal(j.status)) ? 4000 : 0),
   })
   return { jobs: data, error: error as Error | undefined, isLoading, mutate }
 }

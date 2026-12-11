@@ -1,0 +1,519 @@
+# ManimGX API Reference
+
+Version: 0.1.1
+
+## Available classes and functions
+
+- `Add(*mobjects: 'Mobject', **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `AddTextLetterByLetter(text: 'Mobject', int_func: 'Callable[[float], float]' = <ufunc 'ceil'>, time_per_char: 'float' = 0.1, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `AddTextWordByWord(text_mobject: 'Mobject', time_per_char: 'float' = 0.06, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `AmbientLight(color: 'ParsableManimColor' = ManimColor('#FFFFFF'), intensity: 'float' = 0.1, **kwargs: 'Unpack[Look]') -> 'None'`
+- `Angle(line1: 'Line', line2: 'Line', radius: 'float | None' = None, quadrant: 'AngleQuadrant' = (1, 1), other_angle: 'bool' = False, dot: 'bool' = False, dot_radius: 'float | None' = None, dot_distance: 'float' = 0.55, dot_color: 'ParsableManimColor' = ManimColor('#FFFFFF'), elbow: 'bool' = False, **kwargs: 'Unpack[Style]') -> 'None'`
+- `Animate(mobject: 'M') -> 'None'`
+- `AnimatedBoundary(vmobject: 'Mobject', colors: 'Sequence[ParsableManimColor]' = (ManimColor('#29ABCA'), ManimColor('#9CDCEB'), ManimColor('#236B8E'), ManimColor('#736357')), max_stroke_width: 'float' = 3, cycle_rate: 'float' = 0.5, back_and_forth: 'bool' = True, draw_rate_func: 'RateFunction' = <function smooth at 0x10720f380>, fade_rate_func: 'RateFunction' = <function smooth at 0x10720f380>, **kwargs: 'Unpack[Style]')`
+- `Animation(*args: 'object', **kwargs: 'object') -> 'Self'`
+- `AnimationGroup(*animations: 'Animation | Iterable[Animation]', group: 'Group | VGroup | None' = None, **kwargs: 'Unpack[AnimationOptions]')`
+- `AnnotationDot(radius: 'float' = 0.10400000000000001, *, point: 'Point3DLike' = array([0., 0., 0.]), **kwargs: 'Unpack[Tipped]') -> 'None'`
+- `AnnularSector(inner_radius: 'float' = 1, outer_radius: 'float' = 2, angle: 'float' = 1.5707963267948966, start_angle: 'float' = 0, **kwargs: 'Unpack[ArcOptions]') -> 'None'`
+- `Annulus(inner_radius: 'float' = 1, outer_radius: 'float' = 2, mark_paths_closed: 'bool' = False, **kwargs: 'Unpack[ArcOptions]') -> 'None'`
+- `ApplyComplexFunction(function: 'Callable[[complex], complex]', mobject: 'Mobject', **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `ApplyFunction(function: 'Callable[[Mobject], Mobject]', mobject: 'Mobject', **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `ApplyMatrix(matrix: 'npt.ArrayLike', mobject: 'Mobject', about_point: 'Point3DLike' = array([0., 0., 0.]), **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `ApplyMethod(method: 'Callable[..., object]', *args: 'object', **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `ApplyPointwiseFunction(function: 'Callable[[Point3D], Point3D]', mobject: 'Mobject', **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `ApplyWave(mobject: 'Mobject', direction: 'Vector3DLike' = array([0., 1., 0.]), amplitude: 'float' = 0.2, wave_func: 'Callable[[float], float]' = <function smooth at 0x10720f380>, time_width: 'float' = 1, ripples: 'int' = 1, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `Arc(radius: 'float | None' = 1.0, start_angle: 'float' = 0, angle: 'float' = 1.5707963267948966, num_components: 'int' = 9, arc_center: 'Point3DLike' = array([0., 0., 0.]), **kwargs: 'Unpack[Tipped]')`
+- `ArcBetweenPoints(start: 'Point3DLike', end: 'Point3DLike', angle: 'float' = 1.5707963267948966, radius: 'float | None' = None, **kwargs: 'Unpack[ArcOptions]') -> 'None'`
+- `ArcBrace(arc: 'Arc | None' = None, direction: 'Vector3DLike' = array([1., 0., 0.]), **kwargs: 'Unpack[BraceOptions]')`
+- `ArcPolygon(*vertices: 'Point3DLike', angle: 'float' = 0.7853981633974483, radius: 'float | None' = None, arc_config: 'ArcBetweenOptions | list[ArcBetweenOptions] | None' = None, **kwargs: 'Unpack[Style]') -> 'None'`
+- `ArcPolygonFromArcs(*arcs: 'Arc | ArcBetweenPoints', **kwargs: 'Unpack[Style]') -> 'None'`
+- `Arrow(start: 'Point3DLike | Mobject' = array([-1.,  0.,  0.]), end: 'Point3DLike | Mobject' = array([1., 0., 0.]), *, buff: 'float' = 0.25, max_tip_length_to_length_ratio: 'float' = 0.25, max_stroke_width_to_length_ratio: 'float' = 5, tip_shape: 'type[ArrowTip]' = <class 'manimgx.mobjects.shapes.ArrowTriangleFilledTip'>, **kwargs: 'Unpack[Arced]') -> 'None'`
+- `Arrow3D(start: 'Point3DLike' = array([-1.,  0.,  0.]), end: 'Point3DLike' = array([1., 0., 0.]), thickness: 'float' = 0.02, height: 'float' = 0.3, base_radius: 'float' = 0.08, resolution: 'int | tuple[int, int]' = 24, **kwargs: 'Unpack[SurfaceLook]') -> 'None'`
+- `ArrowCircleFilledTip(length: 'float' = 0.35, start_angle: 'float' = 3.141592653589793, **kwargs: 'Unpack[Style]') -> 'None'`
+- `ArrowCircleTip(length: 'float' = 0.35, start_angle: 'float' = 3.141592653589793, **kwargs: 'Unpack[Style]') -> 'None'`
+- `ArrowSquareFilledTip(length: 'float' = 0.35, start_angle: 'float' = 3.141592653589793, **kwargs: 'Unpack[Style]') -> 'None'`
+- `ArrowSquareTip(length: 'float' = 0.35, start_angle: 'float' = 3.141592653589793, **kwargs: 'Unpack[Style]') -> 'None'`
+- `ArrowTip(length: 'float' = 0.35, **kwargs: 'Unpack[Style]') -> 'None'`
+- `ArrowTriangleFilledTip(length: 'float' = 0.35, width: 'float' = 0.35, start_angle: 'float' = 3.141592653589793, **kwargs: 'Unpack[Style]') -> 'None'`
+- `ArrowTriangleTip(length: 'float' = 0.35, width: 'float' = 0.35, start_angle: 'float' = 3.141592653589793, **kwargs: 'Unpack[Style]') -> 'None'`
+- `ArrowVectorField(func: 'FieldFunction', color: 'ParsableManimColor | None' = None, color_scheme: 'Callable[[Vector3D], float] | None' = None, min_color_scheme_value: 'float' = 0, max_color_scheme_value: 'float' = 2, colors: 'Sequence[ParsableManimColor]' = [ManimColor('#236B8E'), ManimColor('#83C167'), ManimColor('#F7D96F'), ManimColor('#FC6255')], x_range: 'Sequence[float] | None' = None, y_range: 'Sequence[float] | None' = None, z_range: 'Sequence[float] | None' = None, three_dimensions: 'bool' = False, length_func: 'Callable[[float], float]' = <function ArrowVectorField.<lambda> at 0x10757b920>, opacity: 'float' = 1.0, vector_config: 'ArrowTips | None' = None, **kwargs: 'Unpack[StyleBase]')`
+- `Axes(x_range: 'Sequence[float] | None' = None, y_range: 'Sequence[float] | None' = None, x_length: 'float | None' = None, y_length: 'float | None' = None, axis_config: 'NumberLineOptions | None' = None, x_axis_config: 'NumberLineOptions | None' = None, y_axis_config: 'NumberLineOptions | None' = None, tips: 'bool' = True, **kwargs: 'Unpack[Style]')`
+- `BackgroundRectangle(*mobjects: 'Mobject', buff: 'float | tuple[float, float]' = 0, corner_radius: 'float' = 0.0, **kwargs: 'Unpack[Style]') -> 'None'`
+- `BarChart(values: 'Sequence[float]', bar_names: 'Sequence[str] | None' = None, y_range: 'Sequence[float] | None' = None, x_length: 'float | None' = None, y_length: 'float | None' = None, bar_colors: 'Iterable[ParsableManimColor]' = ('#003f5c', '#58508d', '#bc5090', '#ff6361', '#ffa600'), bar_width: 'float' = 0.6, bar_fill_opacity: 'float' = 0.7, bar_stroke_width: 'float' = 3, **kwargs: 'Unpack[AxesOptions]')`
+- `Blink(mobject: 'Mobject', time_on: 'float' = 0.5, time_off: 'float' = 0.5, blinks: 'int' = 1, hide_at_end: 'bool' = False, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `Brace(mobject: 'Mobject', direction: 'Vector3DLike' = array([ 0., -1.,  0.]), buff: 'float' = 0.2, sharpness: 'float' = 2, **kwargs: 'Unpack[Style]')`
+- `BraceBetweenPoints(point_1: 'Point3DLike', point_2: 'Point3DLike', direction: 'Vector3DLike' = array([0., 0., 0.]), **kwargs: 'Unpack[BraceOptions]')`
+- `BraceLabel(obj: 'Mobject', text: 'str | Sequence[str]', brace_direction: 'Vector3DLike' = array([ 0., -1.,  0.]), label_constructor: 'LabelMaker' = <class 'manimgx.mobjects.text.MathTex'>, font_size: 'float' = 48, buff: 'float' = 0.2, brace_config: 'BraceOptions | None' = None, **kwargs: 'Unpack[Style]')`
+- `BraceText(obj: 'Mobject', text: 'str | Sequence[str]', label_constructor: 'LabelMaker' = <class 'manimgx.mobjects.text.Text'>, **kwargs: 'Unpack[BraceLabelOptions]')`
+- `Broadcast(mobject: 'Mobject', focal_point: 'Point3DLike' = array([0., 0., 0.]), n_mobs: 'int' = 5, initial_opacity: 'float' = 1, final_opacity: 'float' = 0, initial_width: 'float' = 0.0, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `BulletedList(*items: 'str', buff: 'float' = 0.5, **kwargs: 'Unpack[MathTexOptions]') -> 'None'`
+- `Camera(*, three_d: 'bool' = False, frame_width: 'float | None' = None, phi: 'float' = 0, theta: 'float' = -1.5707963267948966, gamma: 'float' = 0, focal_distance: 'float' = 20.0, zoom: 'float' = 1, light_source_start_point: 'Point3D' = array([-7., -9., 10.])) -> 'None'`
+- `CapStyleType(*values)`
+- `ChangeDecimalToValue(decimal_mob: 'DecimalNumber[V]', target_number: 'V', **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `ChangeSpeed(anim: 'Animation', speedinfo: 'dict[float, float]', affects_speed_updaters: 'bool' = True, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `ChangingDecimal(decimal_mob: 'DecimalNumber[V]', number_update_func: 'Callable[[float], V]', **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `Circle(radius: 'float | None' = None, color: 'Colors | None' = None, *, num_components: 'int' = 9, arc_center: 'Point3DLike' = array([0., 0., 0.]), **kwargs: 'Unpack[TippedBase]') -> 'None'`
+- `Circumscribe(mobject: 'Mobject', shape: 'type[VMobject] | None' = None, fade_in: 'bool' = False, fade_out: 'bool' = False, time_width: 'float' = 0.3, buff: 'float' = 0.1, color: 'ParsableManimColor' = ManimColor('#FFFF00'), stroke_width: 'float' = 4, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `ClockwiseTransform(mobject: 'Mobject', target_mobject: 'Mobject', **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `Code(code_file: StrPath | None = None, code_string: str | None = None, language: str | None = None, formatter_style: CodeStyle = 'vim', tab_width: int = 4, add_line_numbers: bool = True, line_numbers_from: int = 1, background: Literal['rectangle', 'window'] = 'rectangle', background_config: manimgx.mobjects.annotations.FrameOptions | None = None, paragraph_config: manimgx.mobjects.code.CodeText | None = None) -> None`
+- `ComplexHomotopy(complex_homotopy: 'Callable[[complex, float], complex]', mobject: 'Mobject', **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `ComplexPlane(x_range: 'Sequence[float] | None' = None, y_range: 'Sequence[float] | None' = None, x_length: 'float | None' = None, y_length: 'float | None' = None, background_line_style: 'Style | None' = None, faded_line_style: 'Style | None' = None, faded_line_ratio: 'int' = 1, **kwargs: 'Unpack[AxesOptions]')`
+- `ComplexValueTracker(value: V = 0, **kwargs: Unpack[manimgx.drawing.paint.Style]) -> None`
+- `Cone(base_radius: 'float' = 1, height: 'float' = 1, direction: 'Vector3DLike' = array([0., 0., 1.]), show_base: 'bool' = False, v_range: 'Sequence[float]' = (0, 6.283185307179586), u_min: 'float' = 0, **kwargs: 'Unpack[SurfaceOptions]') -> 'None'`
+- `ConvexHull(*points: 'Point3DLike', tolerance: 'float' = 1e-05, **kwargs: 'Unpack[Style]') -> 'None'`
+- `ConvexHull3D(*points: 'Point3DLike', tolerance: 'float' = 1e-05, **kwargs: 'Unpack[PolyhedronOptions]')`
+- `CounterclockwiseTransform(mobject: 'Mobject', target_mobject: 'Mobject', **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `Create(mobject: 'Mobject', **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `Cross(mobject: 'Mobject | None' = None, stroke_color: 'ParsableManimColor' = ManimColor('#FC6255'), stroke_width: 'float' = 6.0, scale_factor: 'float' = 1.0, color: 'ParsableManimColor | None' = None, **kwargs: 'Unpack[Look]') -> 'None'`
+- `Cube(side_length: 'float' = 2, **kwargs: 'Unpack[Style]') -> 'None'`
+- `CubicBezier(start_anchor: 'Point3DLike', start_handle: 'Point3DLike', end_handle: 'Point3DLike', end_anchor: 'Point3DLike', **kwargs: 'Unpack[Style]') -> 'None'`
+- `CurvedArrow(start_point: 'Point3DLike', end_point: 'Point3DLike', *, tip_shape: 'type[ArrowTip] | None' = None, **kwargs: 'Unpack[ArcBetweenOptions]') -> 'None'`
+- `CurvedDoubleArrow(start_point: 'Point3DLike', end_point: 'Point3DLike', *, tip_shape_start: 'type[ArrowTip] | None' = None, tip_shape_end: 'type[ArrowTip] | None' = None, **kwargs: 'Unpack[ArcBetweenOptions]') -> 'None'`
+- `CurvesAsSubmobjects(vmobject: 'VMobject', **kwargs: 'Unpack[Style]') -> 'None'`
+- `Cutout(main_shape: 'VMobject', *mobjects: 'VMobject', **kwargs: 'Unpack[Style]') -> 'None'`
+- `CyclicReplace(*mobjects: 'Mobject', **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `Cylinder(radius: 'float' = 1, height: 'float' = 2, direction: 'Vector3DLike' = array([0., 0., 1.]), v_range: 'Sequence[float]' = (0, 6.283185307179586), show_ends: 'bool' = True, resolution: 'int | Sequence[int]' = (24, 24), **kwargs: 'Unpack[SurfaceLook]') -> 'None'`
+- `DashedLine(start: 'Point3DLike | Mobject' = array([-1.,  0.,  0.]), end: 'Point3DLike | Mobject' = array([1., 0., 0.]), buff: 'float' = 0, path_arc: 'float' = 0, *, dash_length: 'float' = 0.05, dashed_ratio: 'float' = 0.5, **kwargs: 'Unpack[Tipped]') -> 'None'`
+- `DashedVMobject(vmobject: 'VMobject', num_dashes: 'int' = 15, dashed_ratio: 'float' = 0.5, dash_offset: 'float' = 0, equal_lengths: 'bool' = True, **kwargs: 'Unpack[Style]') -> 'None'`
+- `DecimalMatrix(matrix: 'Entries', v_buff: 'float' = 0.8, h_buff: 'float' = 1.3, bracket_h_buff: 'float' = 0.25, bracket_v_buff: 'float' = 0.25, add_background_rectangles_to_entries: 'bool' = False, include_background_rectangle: 'bool' = False, element_to_mobject: 'ElementFactory | None' = None, element_to_mobject_config: 'Mapping[str, object] | None' = None, element_alignment_corner: 'Vector3DLike' = array([ 1., -1.,  0.]), left_bracket: 'str' = '[', right_bracket: 'str' = ']', stretch_brackets: 'bool' = True, bracket_config: 'MathTexOptions | None' = None, **kwargs: 'Unpack[Style]')`
+- `DecimalNumber(number: 'V' = 0, num_decimal_places: 'int' = 2, mob_class: 'type[ManimTextLabel]' = <class 'manimgx.mobjects.text.MathTex'>, include_sign: 'bool' = False, group_with_commas: 'bool' = True, digit_buff_per_font_unit: 'float' = 0.001, show_ellipsis: 'bool' = False, unit: 'str | None' = None, unit_buff_per_font_unit: 'float' = 0, include_background_rectangle: 'bool' = False, edge_to_fix: 'Vector3DLike' = array([-1.,  0.,  0.]), font_size: 'float' = 48, **kwargs: 'Unpack[Style]')`
+- `DecimalTable(table: 'Iterable[Iterable[float | str | Mobject]]', row_labels: 'Iterable[Mobject] | None' = None, col_labels: 'Iterable[Mobject] | None' = None, top_left_entry: 'Mobject | None' = None, v_buff: 'float' = 0.8, h_buff: 'float' = 1.3, include_outer_lines: 'bool' = False, include_inner_lines: 'bool' = True, add_background_rectangles_to_entries: 'bool' = False, entries_background_color: 'ParsableManimColor' = ManimColor('#000000'), include_background_rectangle: 'bool' = False, background_rectangle_color: 'ParsableManimColor' = ManimColor('#000000'), element_to_mobject: 'ElementFactory | None' = None, element_to_mobject_config: 'Mapping[str, object] | None' = None, arrange_in_grid_config: 'GridArrangement | None' = None, line_config: 'LineOptions | None' = None, **kwargs: 'Unpack[Style]')`
+- `DiGraph(vertices: 'Sequence[V]', edges: 'Sequence[Edge[V]]', labels: 'bool | Mapping[V, Mobject]' = False, label_fill_color: 'ParsableManimColor' = ManimColor('#000000'), layout: 'Layout[V]' = 'spring', layout_scale: 'float | tuple[float, float, float]' = 2, layout_config: 'Mapping[str, object] | None' = None, vertex_type: 'Maker' = <class 'manimgx.mobjects.shapes.Dot'>, vertex_config: 'Configs | None' = None, vertex_mobjects: 'Mapping[V, Mobject] | None' = None, edge_type: 'Maker' = <class 'manimgx.mobjects.shapes.Line'>, partitions: 'Sequence[Sequence[V]] | None' = None, root_vertex: 'V | None' = None, edge_config: 'Configs | None' = None) -> 'None'`
+- `Difference(subject: 'VMobject', clip: 'VMobject', **kwargs: 'Unpack[Style]') -> 'None'`
+- `Dodecahedron(edge_length: 'float' = 1, **kwargs: 'Unpack[PolyhedronOptions]')`
+- `Dot(point: 'Point3DLike' = array([0., 0., 0.]), radius: 'float' = 0.08, **kwargs: 'Unpack[Tipped]') -> 'None'`
+- `Dot3D(point: 'Point3DLike' = array([0., 0., 0.]), radius: 'float' = 0.08, resolution: 'int | tuple[int, int] | None' = (8, 8), **kwargs: 'Unpack[SurfaceLook]') -> 'None'`
+- `DoubleArrow(start: 'Point3DLike | Mobject' = array([-1.,  0.,  0.]), end: 'Point3DLike | Mobject' = array([1., 0., 0.]), *, tip_shape_start: 'type[ArrowTip]' = <class 'manimgx.mobjects.shapes.ArrowTriangleFilledTip'>, tip_shape_end: 'type[ArrowTip] | None' = None, **kwargs: 'Unpack[ArrowOptions]') -> 'None'`
+- `DrawBorderThenFill(vmobject: 'Mobject', stroke_width: 'float' = 2, stroke_color: 'ParsableManimColor | None' = None, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `Elbow(width: 'float' = 0.2, angle: 'float' = 0, **kwargs: 'Unpack[Style]') -> 'None'`
+- `Ellipse(width: 'float' = 2, height: 'float' = 1, **kwargs: 'Unpack[ArcOptions]') -> 'None'`
+- `EnvironmentLight(picture: 'str | Path | None' = None, color: 'ParsableManimColor' = ManimColor('#FFFFFF'), intensity: 'float' = 1.0, shadows: 'bool' = True, **kwargs: 'Unpack[Look]') -> 'None'`
+- `Exclusion(subject: 'VMobject', clip: 'VMobject', **kwargs: 'Unpack[Style]') -> 'None'`
+- `FadeIn(*mobjects: 'Mobject', shift: 'Vector3DLike | None' = None, target_position: 'Point3DLike | Mobject | None' = None, scale: 'float' = 1, **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `FadeOut(*mobjects: 'Mobject', shift: 'Vector3DLike | None' = None, target_position: 'Point3DLike | Mobject | None' = None, scale: 'float' = 1, **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `FadeToColor(mobject: 'Mobject', color: 'ParsableManimColor', **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `FadeTransform(mobject: 'Mobject', target_mobject: 'Mobject', stretch: 'bool' = True, dim_to_match: 'int' = 1, **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `FadeTransformPieces(mobject: 'Mobject', target_mobject: 'Mobject', stretch: 'bool' = True, dim_to_match: 'int' = 1, **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `Film(video: str | os.PathLike[str] | None = None, *, frames: FrameSink | None = None, plays: PlayHook | None = None, take: Take | None = None, preset: Literal['ultrafast', 'superfast', 'veryfast', 'faster', 'fast', 'medium', 'slow', 'slower', 'veryslow', 'placebo'] = 'medium', crf: float = 23.0) -> None`
+- `Flash(point: 'Point3DLike | Mobject', line_length: 'float' = 0.2, num_lines: 'int' = 12, flash_radius: 'float' = 0.1, line_stroke_width: 'int' = 3, color: 'ParsableManimColor' = ManimColor('#FFFF00'), time_width: 'float' = 1, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `FocusOn(focus_point: 'Point3DLike | Mobject', opacity: 'float' = 0.2, color: 'ParsableManimColor' = ManimColor('#888888'), **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `FullScreenRectangle(**kwargs: 'Unpack[ScreenOptions]') -> 'None'`
+- `FunctionGraph(function: 'Callable[[float], float]', x_range: 'Sequence[float] | None' = None, **kwargs: 'Unpack[Style]') -> 'None'`
+- `Graph(vertices: 'Sequence[V]', edges: 'Sequence[Edge[V]]', labels: 'bool | Mapping[V, Mobject]' = False, label_fill_color: 'ParsableManimColor' = ManimColor('#000000'), layout: 'Layout[V]' = 'spring', layout_scale: 'float | tuple[float, float, float]' = 2, layout_config: 'Mapping[str, object] | None' = None, vertex_type: 'Maker' = <class 'manimgx.mobjects.shapes.Dot'>, vertex_config: 'Configs | None' = None, vertex_mobjects: 'Mapping[V, Mobject] | None' = None, edge_type: 'Maker' = <class 'manimgx.mobjects.shapes.Line'>, partitions: 'Sequence[Sequence[V]] | None' = None, root_vertex: 'V | None' = None, edge_config: 'Configs | None' = None) -> 'None'`
+- `Group(*mobjects: manimgx.mobject.Mobject | collections.abc.Iterable[manimgx.mobject.Mobject], **kwargs: Unpack[manimgx.drawing.paint.Style]) -> None`
+- `GrowArrow(arrow: 'Mobject', point_color: 'ParsableManimColor | None' = None, **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `GrowFromCenter(mobject: 'Mobject', point_color: 'ParsableManimColor | None' = None, **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `GrowFromEdge(mobject: 'Mobject', edge: 'Vector3DLike', point_color: 'ParsableManimColor | None' = None, **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `GrowFromPoint(mobject: 'Mobject', point: 'Point3DLike | Mobject', point_color: 'ParsableManimColor | None' = None, **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `HSV(hsv: collections.abc.Sequence[float], alpha: float = 1.0) -> Self`
+- `Homotopy(homotopy: 'Callable[[float, float, float, float], Point3DLike]', mobject: 'Mobject', apply_function_kwargs: 'Pivot | None' = None, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `Icosahedron(edge_length: 'float' = 1, **kwargs: 'Unpack[PolyhedronOptions]')`
+- `ImageMobject(filename_or_array: str | pathlib._local.Path | bytes | numpy.ndarray, scale_to_resolution: int = 1080, invert: bool = False, image_mode: str = 'RGBA', resampling_algorithm: Resampling = 3, stroke_width: float = 0, stroke_color: ParsableManimColor = ManimColor('#FFFFFF'), **kwargs: Unpack[manimgx.drawing.paint.Look]) -> None`
+- `ImageMobjectFromCamera(camera: 'Camera', default_display_frame_config: 'FrameOptions | None' = None, **kwargs: Unpack[manimgx.drawing.paint.Style]) -> None`
+- `ImplicitFunction(func: 'Callable[[float, float], float]', x_range: 'Sequence[float] | None' = None, y_range: 'Sequence[float] | None' = None, min_depth: 'int' = 5, max_quads: 'int' = 1500, use_smoothing: 'bool' = True, **kwargs: 'Unpack[Style]')`
+- `Indicate(mobject: 'Mobject', scale_factor: 'float' = 1.2, color: 'ParsableManimColor' = ManimColor('#FFFF00'), **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `Integer(number: 'float' = 0, num_decimal_places: 'int' = 0, **kwargs: 'Unpack[NumberStyle]') -> 'None'`
+- `IntegerMatrix(matrix: 'Entries', v_buff: 'float' = 0.8, h_buff: 'float' = 1.3, bracket_h_buff: 'float' = 0.25, bracket_v_buff: 'float' = 0.25, add_background_rectangles_to_entries: 'bool' = False, include_background_rectangle: 'bool' = False, element_to_mobject: 'ElementFactory | None' = None, element_to_mobject_config: 'Mapping[str, object] | None' = None, element_alignment_corner: 'Vector3DLike' = array([ 1., -1.,  0.]), left_bracket: 'str' = '[', right_bracket: 'str' = ']', stretch_brackets: 'bool' = True, bracket_config: 'MathTexOptions | None' = None, **kwargs: 'Unpack[Style]')`
+- `IntegerTable(table: 'Iterable[Iterable[float | str | Mobject]]', row_labels: 'Iterable[Mobject] | None' = None, col_labels: 'Iterable[Mobject] | None' = None, top_left_entry: 'Mobject | None' = None, v_buff: 'float' = 0.8, h_buff: 'float' = 1.3, include_outer_lines: 'bool' = False, include_inner_lines: 'bool' = True, add_background_rectangles_to_entries: 'bool' = False, entries_background_color: 'ParsableManimColor' = ManimColor('#000000'), include_background_rectangle: 'bool' = False, background_rectangle_color: 'ParsableManimColor' = ManimColor('#000000'), element_to_mobject: 'ElementFactory | None' = None, element_to_mobject_config: 'Mapping[str, object] | None' = None, arrange_in_grid_config: 'GridArrangement | None' = None, line_config: 'LineOptions | None' = None, **kwargs: 'Unpack[Style]')`
+- `Intersection(*vmobjects: 'VMobject', **kwargs: 'Unpack[Style]') -> 'None'`
+- `Label(label: 'str | ManimTextLabel', label_config: 'MathTexOptions | None' = None, box_config: 'FrameOptions | None' = None, frame_config: 'FrameOptions | None' = None, **kwargs: 'Unpack[Style]') -> 'None'`
+- `LabeledArrow(label: 'str | ManimTextLabel', label_position: 'float' = 0.5, label_config: 'MathTexOptions | None' = None, box_config: 'FrameOptions | None' = None, frame_config: 'FrameOptions | None' = None, *, start: 'Point3DLike | Mobject' = array([-1.,  0.,  0.]), end: 'Point3DLike | Mobject' = array([1., 0., 0.]), **kwargs: 'Unpack[LineOptions]') -> 'None'`
+- `LabeledDot(label: 'str | Mobject', radius: 'float | None' = None, buff: 'float' = 0.1, **kwargs: 'Unpack[Tipped]') -> 'None'`
+- `LabeledLine(label: 'str | ManimTextLabel', label_position: 'float' = 0.5, label_config: 'MathTexOptions | None' = None, box_config: 'FrameOptions | None' = None, frame_config: 'FrameOptions | None' = None, *, start: 'Point3DLike | Mobject' = array([-1.,  0.,  0.]), end: 'Point3DLike | Mobject' = array([1., 0., 0.]), **kwargs: 'Unpack[LineOptions]') -> 'None'`
+- `LabeledPolygram(*vertex_groups: 'Point3DLike_Array', label: 'str | ManimTextLabel', precision: 'float' = 0.01, label_config: 'MathTexOptions | None' = None, box_config: 'FrameOptions | None' = None, frame_config: 'FrameOptions | None' = None, **kwargs: 'Unpack[Style]') -> 'None'`
+- `LaggedStart(*animations: 'Animation | Iterable[Animation]', group: 'Group | VGroup | None' = None, **kwargs: 'Unpack[AnimationOptions]')`
+- `LaggedStartMap(animation_class: 'Callable[..., Animation]', mobject: 'Mobject', arg_creator: 'Callable[[Mobject], Iterable[object]] | None' = None, **kwargs: 'Unpack[AnimationOptions]')`
+- `Light(location: 'Point3DLike' = array([0., 0., 0.]), color: 'ParsableManimColor' = ManimColor('#FFFFFF'), intensity: 'float' = 1.0, **kwargs: 'Unpack[Look]') -> 'None'`
+- `Line(start: 'Point3DLike | Mobject' = array([-1.,  0.,  0.]), end: 'Point3DLike | Mobject' = array([1., 0., 0.]), buff: 'float' = 0, path_arc: 'float' = 0, **kwargs: 'Unpack[Tipped]') -> 'None'`
+- `Line3D(start: 'Point3DLike | Mobject' = array([-1.,  0.,  0.]), end: 'Point3DLike | Mobject' = array([1., 0., 0.]), thickness: 'float' = 0.02, resolution: 'int | Sequence[int]' = 24, **kwargs: 'Unpack[SurfaceLook]')`
+- `LineJointType(*values)`
+- `LinearBase(scale_factor: 'float' = 1.0)`
+- `LinearTransformationScene(include_background_plane: 'bool' = True, include_foreground_plane: 'bool' = True, background_plane_kwargs: 'NumberPlaneOptions | None' = None, foreground_plane_kwargs: 'NumberPlaneOptions | None' = None, show_coordinates: 'bool' = False, show_basis_vectors: 'bool' = True, basis_vector_stroke_width: 'float' = 6, i_hat_color: 'ParsableManimColor' = ManimColor('#83C167'), j_hat_color: 'ParsableManimColor' = ManimColor('#FC6255'), leave_ghost_vectors: 'bool' = False) -> 'None'`
+- `LogBase(base: 'float' = 10, custom_labels: 'bool' = True)`
+- `MaintainPositionRelativeTo(mobject: 'Mobject', tracked_mobject: 'Mobject', **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `ManimBanner(dark_theme: 'bool' = True)`
+- `ManimColor(value: ParsableManimColor | None = None, alpha: float = 1.0) -> Self`
+- `Material(metallic: float = 0.0, roughness: float = 0.5, reflectance: float = 0.5) -> None`
+- `MathTable(table: 'Iterable[Iterable[float | str | Mobject]]', row_labels: 'Iterable[Mobject] | None' = None, col_labels: 'Iterable[Mobject] | None' = None, top_left_entry: 'Mobject | None' = None, v_buff: 'float' = 0.8, h_buff: 'float' = 1.3, include_outer_lines: 'bool' = False, include_inner_lines: 'bool' = True, add_background_rectangles_to_entries: 'bool' = False, entries_background_color: 'ParsableManimColor' = ManimColor('#000000'), include_background_rectangle: 'bool' = False, background_rectangle_color: 'ParsableManimColor' = ManimColor('#000000'), element_to_mobject: 'ElementFactory | None' = None, element_to_mobject_config: 'Mapping[str, object] | None' = None, arrange_in_grid_config: 'GridArrangement | None' = None, line_config: 'LineOptions | None' = None, **kwargs: 'Unpack[Style]')`
+- `MathTex(*tex_strings: 'str | float', arg_separator: 'str' = ' ', substrings_to_isolate: 'Iterable[str] | None' = None, tex_to_color_map: 'Mapping[str, ParsableManimColor] | None' = None, tex_environment: 'str | None' = 'align*', **kwargs: 'Unpack[TypstOptions]') -> 'None'`
+- `MathTexPart(tex_string: 'str', *members: 'Mobject') -> 'None'`
+- `MathTypst(math_expression: 'str', **kwargs: 'Unpack[TypstOptions]')`
+- `Matrix(matrix: 'Entries', v_buff: 'float' = 0.8, h_buff: 'float' = 1.3, bracket_h_buff: 'float' = 0.25, bracket_v_buff: 'float' = 0.25, add_background_rectangles_to_entries: 'bool' = False, include_background_rectangle: 'bool' = False, element_to_mobject: 'ElementFactory | None' = None, element_to_mobject_config: 'Mapping[str, object] | None' = None, element_alignment_corner: 'Vector3DLike' = array([ 1., -1.,  0.]), left_bracket: 'str' = '[', right_bracket: 'str' = ']', stretch_brackets: 'bool' = True, bracket_config: 'MathTexOptions | None' = None, **kwargs: 'Unpack[Style]')`
+- `MeshMobject(vertices: Point3D_Array | None = None, triangles: numpy.ndarray | None = None, *, vertex_colors: numpy.ndarray | None = None, uvs: numpy.ndarray | None = None, texture: 'np.ndarray | Camera | None' = None, **kwargs: Unpack[manimgx.drawing.paint.Style]) -> None`
+- `Mobject(**kwargs: Unpack[manimgx.drawing.paint.Style]) -> None`
+- `Mobject1D(density: int = 10, **kwargs: Unpack[manimgx.drawing.paint.Style]) -> None`
+- `MobjectMatrix(matrix: 'Entries', v_buff: 'float' = 0.8, h_buff: 'float' = 1.3, bracket_h_buff: 'float' = 0.25, bracket_v_buff: 'float' = 0.25, add_background_rectangles_to_entries: 'bool' = False, include_background_rectangle: 'bool' = False, element_to_mobject: 'ElementFactory | None' = None, element_to_mobject_config: 'Mapping[str, object] | None' = None, element_alignment_corner: 'Vector3DLike' = array([ 1., -1.,  0.]), left_bracket: 'str' = '[', right_bracket: 'str' = ']', stretch_brackets: 'bool' = True, bracket_config: 'MathTexOptions | None' = None, **kwargs: 'Unpack[Style]')`
+- `MobjectTable(table: 'Iterable[Iterable[float | str | Mobject]]', row_labels: 'Iterable[Mobject] | None' = None, col_labels: 'Iterable[Mobject] | None' = None, top_left_entry: 'Mobject | None' = None, v_buff: 'float' = 0.8, h_buff: 'float' = 1.3, include_outer_lines: 'bool' = False, include_inner_lines: 'bool' = True, add_background_rectangles_to_entries: 'bool' = False, entries_background_color: 'ParsableManimColor' = ManimColor('#000000'), include_background_rectangle: 'bool' = False, background_rectangle_color: 'ParsableManimColor' = ManimColor('#000000'), element_to_mobject: 'ElementFactory | None' = None, element_to_mobject_config: 'Mapping[str, object] | None' = None, arrange_in_grid_config: 'GridArrangement | None' = None, line_config: 'LineOptions | None' = None, **kwargs: 'Unpack[Style]')`
+- `MoveAlongPath(mobject: 'Mobject', path: 'VMobject', **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `MoveToTarget(mobject: 'M', **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `MovingCameraScene() -> 'None'`
+- `NumberLine(x_range: 'Sequence[float] | None' = None, length: 'float | None' = None, unit_size: 'float' = 1, include_ticks: 'bool' = True, tick_size: 'float' = 0.1, numbers_with_elongated_ticks: 'Iterable[float] | None' = None, longer_tick_multiple: 'int' = 2, exclude_origin_tick: 'bool' = False, rotation: 'float' = 0, include_tip: 'bool' = False, tip_width: 'float' = 0.35, tip_height: 'float' = 0.35, tip_shape: 'type[ArrowTip] | None' = None, include_numbers: 'bool' = False, font_size: 'float' = 36, label_direction: 'Vector3DLike' = array([ 0., -1.,  0.]), label_constructor: 'type[ManimTextLabel]' = <class 'manimgx.mobjects.text.MathTex'>, scaling: '_ScaleBase' = <manimgx.mobjects.plotting.LinearBase object at 0x1074b25d0>, line_to_number_buff: 'float' = 0.25, decimal_number_config: 'DecimalNumberOptions | None' = None, numbers_to_exclude: 'Iterable[float] | None' = None, numbers_to_include: 'Iterable[float] | None' = None, **kwargs: 'Unpack[Tipped]')`
+- `NumberPlane(x_range: 'Sequence[float] | None' = None, y_range: 'Sequence[float] | None' = None, x_length: 'float | None' = None, y_length: 'float | None' = None, background_line_style: 'Style | None' = None, faded_line_style: 'Style | None' = None, faded_line_ratio: 'int' = 1, **kwargs: 'Unpack[AxesOptions]')`
+- `Octahedron(edge_length: 'float' = 1, **kwargs: 'Unpack[PolyhedronOptions]')`
+- `PGroup(*mobjects: manimgx.mobject.Mobject | collections.abc.Iterable[manimgx.mobject.Mobject], **kwargs: Unpack[manimgx.drawing.paint.Style]) -> None`
+- `PMobject(**kwargs: Unpack[manimgx.drawing.paint.Style]) -> None`
+- `Paragraph(*text: 'str', alignment: "Literal['left', 'center', 'right'] | None" = None, **kwargs: 'Unpack[TextOptions]') -> 'None'`
+- `ParametricFunction(function: 'Callable[[float], Point3DLike]', t_range: 'Sequence[float] | np.ndarray' = (0, 1), scaling: '_ScaleBase' = <manimgx.mobjects.plotting.LinearBase object at 0x1074f0d70>, dt: 'float' = 1e-08, discontinuities: 'Iterable[float] | None' = None, use_smoothing: 'bool' = True, use_vectorized: 'bool' = False, **kwargs: 'Unpack[Style]')`
+- `Path(kind: "Literal['motion', 'arc', 'spiral']" = 'motion', angle: 'float' = 0.0, axis: 'Floats' = <factory>, steps: 'tuple[Step, ...]' = ()) -> None`
+- `Percent(axis: Vector3D) -> None`
+- `PhaseFlow(function: 'Callable[[Point3D], Point3D]', mobject: 'Mobject', virtual_time: 'float' = 1, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `Point(location: Point3DLike = array([0., 0., 0.]), color: Colors | None = None, **kwargs: Unpack[manimgx.drawing.paint.StyleBase]) -> None`
+- `PointCloudDot(center: 'Point3DLike' = array([0., 0., 0.]), radius: 'float' = 2.0, *, density: 'int' = 10, **kwargs: 'Unpack[Style]') -> 'None'`
+- `PointLight(location: 'Point3DLike' = array([0., 0., 3.]), color: 'ParsableManimColor' = ManimColor('#FFFFFF'), intensity: 'float' = 1.0, radius: 'float' = 20.0, **kwargs: 'Unpack[Look]') -> 'None'`
+- `PolarPlane(radius_max: 'float | None' = None, size: 'float | None' = None, radius_step: 'float' = 1, azimuth_step: 'float | None' = None, azimuth_units: 'AzimuthUnits' = 'PI radians', azimuth_compact_fraction: 'bool' = True, azimuth_offset: 'float' = 0, azimuth_direction: "Literal['CW', 'CCW']" = 'CCW', azimuth_label_buff: 'float' = 0.1, azimuth_label_font_size: 'float' = 24, radius_config: 'NumberLineOptions | None' = None, background_line_style: 'Style | None' = None, faded_line_style: 'Style | None' = None, faded_line_ratio: 'int' = 1, **kwargs: 'Unpack[Style]')`
+- `Polygon(*vertices: 'Point3DLike', **kwargs: 'Unpack[Style]') -> 'None'`
+- `Polygram(*vertex_groups: 'Point3DLike_Array', **kwargs: 'Unpack[Style]') -> 'None'`
+- `Polyhedron(vertex_coords: 'Point3DLike_Array', faces_list: 'list[list[int]]', faces_config: 'Style | None' = None, graph_config: 'GraphOptions | None' = None)`
+- `Prism(dimensions: 'Vector3DLike | None' = None, **kwargs: 'Unpack[Style]') -> 'None'`
+- `QuickHull(tolerance: 'float' = 1e-05) -> 'None'`
+- `R3_to_complex(point: 'Point3D') -> 'complex'`
+- `RandomColorGenerator(seed: int | None = None, sample_colors: list[manimgx.drawing.paint.ManimColor] | None = None) -> None`
+- `Rectangle(color: 'Colors | None' = None, height: 'float' = 2.0, width: 'float' = 4.0, grid_xstep: 'float | None' = None, grid_ystep: 'float | None' = None, mark_paths_closed: 'bool' = False, **kwargs: 'Unpack[StyleBase]') -> 'None'`
+- `RegularPolygon(n: 'int' = 6, **kwargs: 'Unpack[RegularPolygonOptions]') -> 'None'`
+- `RegularPolygram(num_vertices: 'int', *, density: 'int' = 2, radius: 'float' = 1, start_angle: 'float | None' = None, **kwargs: 'Unpack[Style]') -> 'None'`
+- `RemoveTextLetterByLetter(text: 'Mobject', int_func: 'Callable[[float], float]' = <ufunc 'ceil'>, time_per_char: 'float' = 0.1, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `ReplacementTransform(mobject: 'Mobject', target_mobject: 'Mobject', **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `Restore(mobject: 'Mobject', **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `RightAngle(line1: 'Line', line2: 'Line', length: 'float | None' = None, **kwargs: 'Unpack[AngleShape]') -> 'None'`
+- `Rotate(mobject: 'Mobject', angle: 'float' = 3.141592653589793, axis: 'Vector3DLike' = array([0., 0., 1.]), about_point: 'Point3DLike | None' = None, about_edge: 'Vector3DLike | None' = None, **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `Rotating(mobject: 'Mobject', angle: 'float' = 6.283185307179586, axis: 'Vector3DLike' = array([0., 0., 1.]), about_point: 'Point3DLike | None' = None, about_edge: 'Vector3DLike | None' = None, **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `RoundedRectangle(corner_radius: 'float | list[float]' = 0.5, **kwargs: 'Unpack[RectangleOptions]') -> 'None'`
+- `SVGMobject(file_name: 'str | os.PathLike[str] | None' = None, should_center: 'bool' = True, height: 'float | None' = 2, width: 'float | None' = None, color: 'Colors | None' = None, opacity: 'float | None' = None, fill_color: 'Colors | None' = None, fill_opacity: 'float | Sequence[float] | None' = None, stroke_color: 'Colors | None' = None, stroke_opacity: 'float | Sequence[float] | None' = None, stroke_width: 'float | None' = None, svg_default: 'Repaint | None' = None, path_string_config: 'PathOptions | None' = None, use_svg_cache: 'bool' = True, **kwargs: 'Unpack[Look]')`
+- `SampleSpace(height: 'float' = 3, width: 'float' = 3, default_label_scale_val: 'float' = 1, **kwargs: 'Unpack[Style]')`
+- `ScaleInPlace(mobject: 'Mobject', scale_factor: 'float', **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `Scene() -> 'None'`
+- `ScreenRectangle(aspect_ratio: 'float' = 1.7777777777777777, height: 'float' = 4, **kwargs: 'Unpack[Style]') -> 'None'`
+- `Sector(radius: 'float' = 1, **kwargs: 'Unpack[SectorOptions]') -> 'None'`
+- `ShowIncreasingSubsets(group: 'Mobject', int_func: 'Callable[[float], float]' = <ufunc 'floor'>, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `ShowPassingFlash(mobject: 'Mobject', time_width: 'float' = 0.1, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `ShowPassingFlashWithThinningStrokeWidth(vmobject: 'Mobject', n_segments: 'int' = 10, time_width: 'float' = 0.1, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `ShowSubmobjectsOneByOne(group: 'Iterable[Mobject]', int_func: 'Callable[[float], float]' = <ufunc 'ceil'>, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `ShrinkToCenter(mobject: 'Mobject', **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `SingleStringMathTex(tex_string: 'str', organize_left_to_right: 'bool' = False, tex_environment: 'str | None' = 'align*', **kwargs: 'Unpack[TypstOptions]') -> 'None'`
+- `Sound(source: Source, *, rate: int | None = None) -> None`
+- `Speech(source: Source, *, text: str, words: collections.abc.Sequence[manimgx.audio.sound.Word] = (), rate: int | None = None) -> None`
+- `Sphere(center: 'Point3DLike' = array([0., 0., 0.]), radius: 'float' = 1, resolution: 'int | Sequence[int] | None' = None, u_range: 'Sequence[float]' = (0, 6.283185307179586), v_range: 'Sequence[float]' = (0, 3.141592653589793), **kwargs: 'Unpack[SurfaceLook]') -> 'None'`
+- `SpinInFromNothing(mobject: 'Mobject', angle: 'float' = 1.5707963267948966, point_color: 'ParsableManimColor | None' = None, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `SpiralIn(shapes: 'Mobject', scale_factor: 'float' = 8, fade_in_fraction: 'float' = 0.3, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `SpotLight(location: 'Point3DLike' = array([0., 0., 4.]), toward: 'Point3DLike' = array([0., 0., 0.]), color: 'ParsableManimColor' = ManimColor('#FFFFFF'), intensity: 'float' = 1.0, radius: 'float' = 20.0, angle: 'float' = 0.5235987755982988, softness: 'float' = 0.2, shadows: 'bool' = True, **kwargs: 'Unpack[Look]') -> 'None'`
+- `Square(side_length: 'float' = 2.0, **kwargs: 'Unpack[GridOptions]') -> 'None'`
+- `Star(n: 'int' = 5, *, outer_radius: 'float' = 1, inner_radius: 'float | None' = None, density: 'int' = 2, start_angle: 'float | None' = 1.5707963267948966, **kwargs: 'Unpack[Style]') -> 'None'`
+- `StealthTip(length: 'float' = 0.175, start_angle: 'float' = 3.141592653589793, **kwargs: 'Unpack[Style]')`
+- `StreamLines(func: 'FieldFunction', color: 'ParsableManimColor | None' = None, color_scheme: 'Callable[[Vector3D], float] | None' = None, min_color_scheme_value: 'float' = 0, max_color_scheme_value: 'float' = 2, colors: 'Sequence[ParsableManimColor]' = [ManimColor('#236B8E'), ManimColor('#83C167'), ManimColor('#F7D96F'), ManimColor('#FC6255')], x_range: 'Sequence[float] | None' = None, y_range: 'Sequence[float] | None' = None, z_range: 'Sequence[float] | None' = None, three_dimensions: 'bool' = False, noise_factor: 'float | None' = None, n_repeats: 'int' = 1, dt: 'float' = 0.05, virtual_time: 'float' = 3, max_anchors_per_line: 'int' = 100, padding: 'float' = 3, stroke_width: 'float' = 1, opacity: 'float' = 1, **kwargs: 'Unpack[Look]')`
+- `Succession(*animations: 'Animation | Iterable[Animation]', group: 'Group | VGroup | None' = None, **kwargs: 'Unpack[AnimationOptions]')`
+- `SunLight(location: 'Point3DLike' = array([-3.,  4.,  5.]), color: 'ParsableManimColor' = ManimColor('#FFFFFF'), intensity: 'float' = 1.0, shadows: 'bool' = True, **kwargs: 'Unpack[Look]') -> 'None'`
+- `Surface(func: 'Callable[[float, float], np.ndarray]', u_range: 'Sequence[float]' = (0, 1), v_range: 'Sequence[float]' = (0, 1), resolution: 'int | Sequence[int]' = 32, surface_piece_config: 'Style | None' = None, checkerboard_colors: 'Iterable[ParsableManimColor] | Literal[False]' = (ManimColor('#29ABCA'), ManimColor('#236B8E')), should_make_jagged: 'bool' = False, pre_function_handle_to_anchor_scale_factor: 'float' = 1e-05, **kwargs: 'Unpack[Style]') -> 'None'`
+- `SurroundingRectangle(*mobjects: 'Mobject', buff: 'float | tuple[float, float]' = 0.1, corner_radius: 'float' = 0.0, **kwargs: 'Unpack[Style]') -> 'None'`
+- `Swap(*mobjects: 'Mobject', **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `Table(table: 'Iterable[Iterable[float | str | Mobject]]', row_labels: 'Iterable[Mobject] | None' = None, col_labels: 'Iterable[Mobject] | None' = None, top_left_entry: 'Mobject | None' = None, v_buff: 'float' = 0.8, h_buff: 'float' = 1.3, include_outer_lines: 'bool' = False, include_inner_lines: 'bool' = True, add_background_rectangles_to_entries: 'bool' = False, entries_background_color: 'ParsableManimColor' = ManimColor('#000000'), include_background_rectangle: 'bool' = False, background_rectangle_color: 'ParsableManimColor' = ManimColor('#000000'), element_to_mobject: 'ElementFactory | None' = None, element_to_mobject_config: 'Mapping[str, object] | None' = None, arrange_in_grid_config: 'GridArrangement | None' = None, line_config: 'LineOptions | None' = None, **kwargs: 'Unpack[Style]')`
+- `TangentLine(vmob: 'VMobject', alpha: 'float', length: 'float' = 1, d_alpha: 'float' = 1e-06, **kwargs: 'Unpack[LineOptions]') -> 'None'`
+- `Tetrahedron(edge_length: 'float' = 1, **kwargs: 'Unpack[PolyhedronOptions]')`
+- `Tex(*tex_strings: 'str | float', **kwargs: 'Unpack[MathTexOptions]') -> 'None'`
+- `Text(text: 'str', line_spacing: 'float' = -1, font: 'str' = '', slant: 'str' = 'NORMAL', weight: 'str' = 'NORMAL', t2c: 'Mapping[str, ParsableManimColor] | None' = None, t2g: 'Mapping[str, Sequence[ParsableManimColor]] | None' = None, t2s: 'Mapping[str, str] | None' = None, t2w: 'Mapping[str, str] | None' = None, gradient: 'Sequence[ParsableManimColor] | None' = None, tab_width: 'int' = 4, disable_ligatures: 'bool' = False, **kwargs: 'Unpack[TypstOptions]') -> 'None'`
+- `ThreeDAxes(x_range: 'Sequence[float] | None' = (-6, 6, 1), y_range: 'Sequence[float] | None' = (-5, 5, 1), z_range: 'Sequence[float] | None' = (-4, 4, 1), x_length: 'float | None' = None, y_length: 'float | None' = None, z_length: 'float | None' = None, z_axis_config: 'NumberLineOptions | None' = None, **kwargs: 'Unpack[AxesOptions]')`
+- `ThreeDScene() -> 'None'`
+- `ThreeDVMobject(**kwargs: Unpack[manimgx.drawing.paint.Style]) -> None`
+- `TipableVMobject(tip_length: 'float' = 0.35, normal_vector: 'Vector3DLike' = array([0., 0., 1.]), tip_style: 'Style | None' = None, **kwargs: 'Unpack[Style]') -> 'None'`
+- `Title(*text_parts: 'str', include_underline: 'bool' = True, match_underline_width_to_text: 'bool' = False, underline_buff: 'float' = 0.25, **kwargs: 'Unpack[MathTexOptions]') -> 'None'`
+- `Torus(major_radius: 'float' = 3, minor_radius: 'float' = 1, u_range: 'Sequence[float]' = (0, 6.283185307179586), v_range: 'Sequence[float]' = (0, 6.283185307179586), resolution: 'int | tuple[int, int] | None' = None, **kwargs: 'Unpack[SurfaceLook]') -> 'None'`
+- `TracedPath(traced_point_func: 'Callable[[], Point3DLike]', dissipating_time: 'float | None' = None, **kwargs: 'Unpack[Style]') -> 'None'`
+- `Transform(mobject: 'M | None', target_mobject: 'Mobject | None' = None, path_func: 'PathFunc | None' = None, path_arc: 'float' = 0, path_arc_axis: 'Vector3DLike' = array([0., 0., 1.]), path_arc_centers: 'Point3DLike | Point3DLike_Array | None' = None, replace_mobject_with_target_in_scene: 'bool' = False, *, keys: 'Sequence[Key] | None' = None, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `TransformFromCopy(mobject: 'Mobject', target_mobject: 'Mobject', **kwargs: 'Unpack[TransformOptions]') -> 'None'`
+- `TransformMatchingAbstractBase(mobject: 'Mobject', target_mobject: 'Mobject', transform_mismatches: 'bool' = False, fade_transform_mismatches: 'bool' = False, key_map: 'Mapping[Key, Hashable] | None' = None, **kwargs: 'Unpack[TransformOptions]')`
+- `TransformMatchingShapes(mobject: 'Mobject', target_mobject: 'Mobject', transform_mismatches: 'bool' = False, fade_transform_mismatches: 'bool' = False, key_map: 'Mapping[Key, Hashable] | None' = None, **kwargs: 'Unpack[TransformOptions]')`
+- `TransformMatchingTex(mobject: 'Mobject', target_mobject: 'Mobject', transform_mismatches: 'bool' = False, fade_transform_mismatches: 'bool' = False, key_map: 'Mapping[Key, Hashable] | None' = None, **kwargs: 'Unpack[TransformOptions]')`
+- `Triangle(**kwargs: 'Unpack[RegularPolygonOptions]') -> 'None'`
+- `TypeWithCursor(text: 'Mobject', cursor: 'Mobject', buff: 'float' = 0.1, keep_cursor_y: 'bool' = True, leave_cursor_on: 'bool' = True, time_per_char: 'float' = 0.1, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `Typst(typst_code: 'str', *, font_size: 'float' = 48, typst_preamble: 'str' = '', font_paths: 'list[str | Path] | None' = None, should_center: 'bool' = True, height: 'float | None' = None, width: 'float | None' = None, package_path: 'str | Path | None' = None, font_scale: 'float' = 1.0, color: 'Colors | None' = None, fill_color: 'Colors | None' = None, fill_opacity: 'float | Sequence[float] | None' = None, stroke_color: 'Colors | None' = None, stroke_opacity: 'float | Sequence[float] | None' = None, stroke_width: 'float | None' = None, opacity: 'float | None' = None, **kwargs: 'Unpack[Look]')`
+- `Uncreate(mobject: 'Mobject', **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `Underline(mobject: 'Mobject', buff: 'float' = 0.1, **kwargs: 'Unpack[Arced]') -> 'None'`
+- `Union(*vmobjects: 'VMobject', **kwargs: 'Unpack[Style]') -> 'None'`
+- `UnitInterval(**kwargs: 'Unpack[NumberLineOptions]')`
+- `UntypeWithCursor(text: 'Mobject', cursor: 'Mobject', buff: 'float' = 0.1, keep_cursor_y: 'bool' = True, leave_cursor_on: 'bool' = True, time_per_char: 'float' = 0.1, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `Unwrite(vmobject: 'Mobject', reverse: 'bool' = True, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `UpdateFromAlphaFunc(mobject: 'M', update_function: 'Callable[[M, float], object]', **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `UpdateFromFunc(mobject: 'M', update_function: 'Callable[[M], object]', **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `VDict(mapping_or_iterable: collections.abc.Mapping[Key, manimgx.mobject.Mobject] | collections.abc.Iterable[tuple[Key, manimgx.mobject.Mobject]] = {}, show_keys: bool = False, **kwargs: Unpack[manimgx.drawing.paint.Style]) -> None`
+- `VGroup(*mobjects: manimgx.mobject.Mobject | collections.abc.Iterable[manimgx.mobject.Mobject], **kwargs: Unpack[manimgx.drawing.paint.Style]) -> None`
+- `VMobject(**kwargs: Unpack[manimgx.drawing.paint.Style]) -> None`
+- `VMobjectFromSVGPath(path_obj: 'se.Path', long_lines: 'bool' = False, should_subdivide_sharp_curves: 'bool' = False, should_remove_null_curves: 'bool' = False, **kwargs: 'Unpack[Style]') -> 'None'`
+- `ValueTracker(value: V = 0, **kwargs: Unpack[manimgx.drawing.paint.Style]) -> None`
+- `Variable(var: 'float', label: 'str | MathTex | Text | SingleStringMathTex', var_type: 'type[DecimalNumber]' = <class 'manimgx.mobjects.numbers.DecimalNumber'>, num_decimal_places: 'int' = 2, **kwargs: 'Unpack[Style]')`
+- `Vector(direction: 'Vector2DLike | Vector3DLike' = array([1., 0., 0.]), buff: 'float' = 0, **kwargs: 'Unpack[ArrowTips]') -> 'None'`
+- `VectorField(func: 'FieldFunction', color: 'ParsableManimColor | None' = None, color_scheme: 'Callable[[Vector3D], float] | None' = None, min_color_scheme_value: 'float' = 0, max_color_scheme_value: 'float' = 2, colors: 'Sequence[ParsableManimColor]' = [ManimColor('#236B8E'), ManimColor('#83C167'), ManimColor('#F7D96F'), ManimColor('#FC6255')], **kwargs: 'Unpack[StyleBase]')`
+- `VectorScene(basis_vector_stroke_width: 'float' = 6.0) -> 'None'`
+- `VectorizedPoint(location: Point3DLike = array([0., 0., 0.]), artificial_width: float = 0.01, artificial_height: float = 0.01, **kwargs: Unpack[manimgx.drawing.paint.Style]) -> None`
+- `Wait(run_time: 'float' = 1, stop_condition: 'Callable[[], bool] | None' = None, frozen_frame: 'bool | None' = None, **kwargs: 'Unpack[Untimed]') -> 'None'`
+- `Wiggle(mobject: 'Mobject', scale_value: 'float' = 1.1, rotation_angle: 'float' = 0.06283185307179587, n_wiggles: 'int' = 6, scale_about_point: 'Point3DLike | None' = None, rotate_about_point: 'Point3DLike | None' = None, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `Window(title: str = 'ManimGX', *, time: float = 0.0) -> None`
+- `Write(vmobject: 'Mobject', reverse: 'bool' = False, **kwargs: 'Unpack[AnimationOptions]') -> 'None'`
+- `ZoomedScene(zoomed_display_height: 'float' = 3, zoomed_display_width: 'float' = 3, zoomed_display_center: 'Point3DLike | None' = None, zoomed_display_corner: 'Vector3DLike' = array([1., 1., 0.]), zoomed_display_corner_buff: 'float' = 0.5, zoomed_camera_config: 'ZoomedCameraConfig | None' = None, zoomed_camera_image_mobject_config: 'ImageCameraOptions | None' = None, zoomed_camera_frame_starting_position: 'Point3DLike' = array([0., 0., 0.]), zoom_factor: 'float' = 0.15, image_frame_stroke_width: 'float' = 3, zoom_activated: 'bool' = False) -> 'None'`
+- `adjacent_n_tuples(objects: 'Sequence[T]', n: 'int') -> 'Iterator[tuple[T, ...]]'`
+- `adjacent_pairs(objects: 'Sequence[T]') -> 'Iterator[tuple[T, ...]]'`
+- `always(method: 'Callable[P, object]', *args: 'P.args', **kwargs: 'P.kwargs') -> 'Mobject'`
+- `always_redraw(func: 'Callable[[], M]') -> 'M'`
+- `always_rotate(mobject: 'M', rate: 'float' = 0.3490658503988659, axis: 'Vector3DLike' = array([0., 0., 1.]), **kwargs: 'Unpack[Pivot]') -> 'M'`
+- `always_shift(mobject: 'M', direction: 'Vector3DLike' = array([1., 0., 0.]), rate: 'float' = 0.1) -> 'M'`
+- `angle_axis_from_quaternion(quaternion: 'np.ndarray') -> 'tuple[float, Vector3D]'`
+- `angle_between_vectors(v1: 'Vector3DLike', v2: 'Vector3DLike') -> 'float'`
+- `angle_of_vector(vector: 'Vector3DLike') -> 'float'`
+- `assert_is_mobject_method(method: 'Callable[..., object]') -> 'None'`
+- `average_color(*colors: ParsableManimColor) -> manimgx.drawing.paint.ManimColor`
+- `bezier(points: 'Point3D_Array') -> 'Callable[[float], Point3D]'`
+- `carried(steps: 'Iterable[tuple[Step, float]]') -> 'Floats'`
+- `cartesian_to_spherical(vec: 'Vector3DLike') -> 'Vec'`
+- `center_of_mass(points: 'Point3D_Array') -> 'Point3D'`
+- `clockwise_path() -> 'Path'`
+- `color_gradient(reference_colors: collections.abc.Sequence[ParsableManimColor], length_of_output: int) -> list[manimgx.drawing.paint.ManimColor]`
+- `color_to_rgb(color: ParsableManimColor) -> numpy.ndarray`
+- `colors_by_value(colorscale: Colorscale, values: collections.abc.Iterable[float], low: float, high: float) -> list[manimgx.drawing.paint.ManimColor]`
+- `compass_directions(n: 'int' = 4, start_vect: 'Vector3DLike' = array([1., 0., 0.])) -> 'Point3D_Array'`
+- `complex_func_to_R3_func(complex_func: 'Callable[[complex], complex]') -> 'Callable[[Point3D], Point3D]'`
+- `complex_to_R3(complex_num: 'complex') -> 'Vec'`
+- `counterclockwise_path() -> 'Path'`
+- `cross2d(a: 'np.ndarray', b: 'np.ndarray') -> 'npt.NDArray[np.float64] | float'`
+- `cycle_animation(animation: 'Animation', delay: 'float' = 0) -> 'Mobject'`
+- `double_smooth(t: float) -> float`
+- `earclip_triangulation(verts: 'Point3DLike_Array', ring_ends: 'Sequence[int]') -> 'list[int]'`
+- `ease_in_back(t: float) -> float`
+- `ease_in_bounce(t: float) -> float`
+- `ease_in_circ(t: float) -> float`
+- `ease_in_cubic(t: float) -> float`
+- `ease_in_elastic(t: float) -> float`
+- `ease_in_expo(t: float) -> float`
+- `ease_in_out_back(t: float) -> float`
+- `ease_in_out_bounce(t: float) -> float`
+- `ease_in_out_circ(t: float) -> float`
+- `ease_in_out_cubic(t: float) -> float`
+- `ease_in_out_elastic(t: float) -> float`
+- `ease_in_out_expo(t: float) -> float`
+- `ease_in_out_quad(t: float) -> float`
+- `ease_in_out_quart(t: float) -> float`
+- `ease_in_out_quint(t: float) -> float`
+- `ease_in_out_sine(t: float) -> float`
+- `ease_in_quad(t: float) -> float`
+- `ease_in_quart(t: float) -> float`
+- `ease_in_quint(t: float) -> float`
+- `ease_in_sine(t: float) -> float`
+- `ease_out_back(t: float) -> float`
+- `ease_out_bounce(t: float) -> float`
+- `ease_out_circ(t: float) -> float`
+- `ease_out_cubic(t: float) -> float`
+- `ease_out_elastic(t: float) -> float`
+- `ease_out_expo(t: float) -> float`
+- `ease_out_quad(t: float) -> float`
+- `ease_out_quart(t: float) -> float`
+- `ease_out_quint(t: float) -> float`
+- `ease_out_sine(t: float) -> float`
+- `exponential_decay(t: float, half_life: float = 0.1) -> float`
+- `f_always(method: 'Callable[..., object]', *arg_generators: 'Callable[[], object]', **kwargs: 'object') -> 'Mobject'`
+- `find_intersection(p0s: 'Point3DLike_Array', v0s: 'Point3DLike_Array', p1s: 'Point3DLike_Array', v1s: 'Point3DLike_Array', threshold: 'float' = 1e-05) -> 'list[Point3D]'`
+- `from_oklab(lab: Floats) -> Floats`
+- `get_unit_normal(v1: 'Vector3DLike', v2: 'Vector3DLike', tol: 'float' = 1e-06) -> 'Vector3D'`
+- `get_winding_number(points: 'Point3DLike_Array') -> 'float'`
+- `index_labels(mobject: 'Mobject', label_height: 'float' = 0.15, **kwargs: 'Unpack[NumberStyle]') -> 'VGroup'`
+- `interpolate(start: 'T', end: 'T', alpha: 'float | np.ndarray') -> 'T'`
+- `interpolate_color(a: manimgx.drawing.paint.ManimColor, b: manimgx.drawing.paint.ManimColor, alpha: float) -> manimgx.drawing.paint.ManimColor`
+- `inverse_interpolate(start: 'float', end: 'float', value: 'float') -> 'float'`
+- `invert_color(color: ParsableManimColor) -> manimgx.drawing.paint.ManimColor`
+- `line_intersection(line1: 'Point3DLike_Array', line2: 'Point3DLike_Array') -> 'Point3D'`
+- `linear(t: float) -> float`
+- `lingering(t: float) -> float`
+- `midpoint(p1: 'Point3D', p2: 'Point3D') -> 'Point3D'`
+- `mix_rgba(a: Floats, b: Floats, t: float | Floats) -> Floats`
+- `norm_squared(v: 'Vector3DLike') -> 'float'`
+- `normalize(vect: 'Vector3DLike') -> 'Vector3D'`
+- `normalize_along_axis(array: 'np.ndarray', axis: 'int') -> 'npt.NDArray[np.float64]'`
+- `not_quite_there(func: RateFunc = <function smooth at 0x10720f380>, proportion: float = 0.7) -> RateFunc`
+- `override_animate(method: collections.abc.Callable[..., object]) -> collections.abc.Callable[[F], F]`
+- `override_animation(animation_class: type['Animation']) -> collections.abc.Callable[[F], F]`
+- `parse_colors(value: ParsableManimColor | collections.abc.Iterable[ParsableManimColor] | None) -> list[manimgx.drawing.paint.ManimColor]`
+- `path_along_arc(arc_angle: 'float', axis: 'Vector3DLike' = array([0., 0., 1.])) -> 'Path'`
+- `path_along_circles(arc_angle: 'float', centers: 'Point3DLike | Point3DLike_Array', axis: 'Vector3DLike' = array([0., 0., 1.])) -> 'PathFunc'`
+- `perpendicular_bisector(line: 'Point3DLike_Array', norm_vector: 'Vector3DLike' = array([0., 0., 1.])) -> 'Point3D_Array'`
+- `polylabel(rings: 'Sequence[Point3DLike_Array]', precision: 'float' = 0.01) -> 'Cell'`
+- `quaternion_conjugate(quaternion: 'Sequence[float] | npt.NDArray[np.float64]') -> 'Vec'`
+- `quaternion_from_angle_axis(angle: 'float', axis: 'np.ndarray', axis_normalized: 'bool' = False) -> 'list[float]'`
+- `quaternion_mult(*quats: 'Sequence[float] | npt.NDArray[np.float64]') -> 'list[float]'`
+- `random_bright_color() -> manimgx.drawing.paint.ManimColor`
+- `random_color() -> manimgx.drawing.paint.ManimColor`
+- `regular_vertices(n: 'int', *, radius: 'float' = 1, start_angle: 'float | None' = None) -> 'tuple[Point3D_Array, float]'`
+- `remove_list_redundancies(items: collections.abc.Sequence[T]) -> list[T]`
+- `rgb_to_color(rgb: collections.abc.Sequence[float] | numpy.ndarray) -> manimgx.drawing.paint.ManimColor`
+- `rgbas_by_value(colorscale: Colorscale, values: ArrayLike, low: float, high: float) -> Floats`
+- `rotate_vector(vector: 'Vector3DLike', angle: 'float', axis: 'Vector3DLike' = array([0., 0., 1.])) -> 'Vector3D'`
+- `rotation_about_z(angle: 'float') -> 'MatrixMN'`
+- `rotation_matrix(angle: 'float', axis: 'Vector3DLike' = array([0., 0., 1.])) -> 'MatrixMN'`
+- `rotation_matrix_from_quaternion(quat: 'np.ndarray') -> 'MatrixMN'`
+- `rotation_matrix_transpose(angle: 'float', axis: 'Vector3DLike') -> 'MatrixMN'`
+- `rotation_matrix_transpose_from_quaternion(quat: 'np.ndarray') -> 'list[Vec]'`
+- `running_start(t: float, pull_factor: float = -0.5) -> float`
+- `rush_from(t: float, inflection: float = 10.0) -> float`
+- `rush_into(t: float, inflection: float = 10.0) -> float`
+- `shoelace(xy: 'np.ndarray') -> 'float'`
+- `shoelace_direction(xy: 'np.ndarray') -> 'str'`
+- `sigmoid(x: 'float') -> 'float'`
+- `slow_into(t: float) -> float`
+- `smooth(t: float, inflection: float = 10.0) -> float`
+- `smootherstep(t: float) -> float`
+- `smoothstep(t: float) -> float`
+- `spherical_to_cartesian(spherical: 'np.ndarray') -> 'Vector3D'`
+- `spiral_path(angle: 'float', axis: 'Vector3DLike' = array([0., 0., 1.])) -> 'Path'`
+- `squish_rate_func(func: RateFunc, a: float = 0.4, b: float = 0.6) -> RateFunc`
+- `straight_path() -> 'Path'`
+- `stretch_array_to_length(array: numpy.ndarray, n: int) -> numpy.ndarray`
+- `there_and_back(t: float, inflection: float = 10.0) -> float`
+- `there_and_back_with_pause(t: float, pause_ratio: float = 0.3333333333333333) -> float`
+- `thick_diagonal(dim: 'int', thickness: 'int' = 2) -> 'npt.NDArray[np.uint8]'`
+- `to_oklab(rgb: Floats) -> Floats`
+- `turn_animation_into_updater(animation: 'Animation', cycle: 'bool' = False, delay: 'float' = 0) -> 'Mobject'`
+- `unit_interval(function: collections.abc.Callable[typing.Concatenate[float, P], float]) -> collections.abc.Callable[typing.Concatenate[float, P], float]`
+- `wiggle(t: float, wiggles: float = 2) -> float`
+- `z_to_vector(vector: 'Vector3DLike') -> 'MatrixMN'`
+- `zero(function: collections.abc.Callable[typing.Concatenate[float, P], float]) -> collections.abc.Callable[typing.Concatenate[float, P], float]`
+
+## Available constants
+
+- `m.BLACK`
+- `m.BLUE`
+- `m.BLUE_A`
+- `m.BLUE_B`
+- `m.BLUE_C`
+- `m.BLUE_D`
+- `m.BLUE_E`
+- `m.BOLD`
+- `m.BOOK`
+- `m.DARKER_GRAY`
+- `m.DARKER_GREY`
+- `m.DARK_BLUE`
+- `m.DARK_BROWN`
+- `m.DARK_GRAY`
+- `m.DARK_GREY`
+- `m.DEFAULT_ARROW_TIP_LENGTH`
+- `m.DEFAULT_DASH_LENGTH`
+- `m.DEFAULT_DOT_RADIUS`
+- `m.DEFAULT_FONT_SIZE`
+- `m.DEFAULT_MOBJECT_TO_EDGE_BUFFER`
+- `m.DEFAULT_MOBJECT_TO_MOBJECT_BUFFER`
+- `m.DEFAULT_POINTWISE_FUNCTION_RUN_TIME`
+- `m.DEFAULT_POINT_DENSITY_1D`
+- `m.DEFAULT_POINT_DENSITY_2D`
+- `m.DEFAULT_SMALL_DOT_RADIUS`
+- `m.DEFAULT_STROKE_WIDTH`
+- `m.DEFAULT_WAIT_TIME`
+- `m.DEGREES`
+- `m.DL`
+- `m.DOWN`
+- `m.DR`
+- `m.GOLD`
+- `m.GOLD_A`
+- `m.GOLD_B`
+- `m.GOLD_C`
+- `m.GOLD_D`
+- `m.GOLD_E`
+- `m.GRAY`
+- `m.GRAY_A`
+- `m.GRAY_B`
+- `m.GRAY_BROWN`
+- `m.GRAY_C`
+- `m.GRAY_D`
+- `m.GRAY_E`
+- `m.GREEN`
+- `m.GREEN_A`
+- `m.GREEN_B`
+- `m.GREEN_C`
+- `m.GREEN_D`
+- `m.GREEN_E`
+- `m.GREY`
+- `m.GREY_A`
+- `m.GREY_B`
+- `m.GREY_BROWN`
+- `m.GREY_C`
+- `m.GREY_D`
+- `m.GREY_E`
+- `m.HEAVY`
+- `m.HSV`
+- `m.IN`
+- `m.ITALIC`
+- `m.LARGE_BUFF`
+- `m.LEFT`
+- `m.LIGHT`
+- `m.LIGHTER_GRAY`
+- `m.LIGHTER_GREY`
+- `m.LIGHT_BROWN`
+- `m.LIGHT_GRAY`
+- `m.LIGHT_GREY`
+- `m.LIGHT_PINK`
+- `m.LOGO_BLACK`
+- `m.LOGO_BLUE`
+- `m.LOGO_GREEN`
+- `m.LOGO_RED`
+- `m.LOGO_WHITE`
+- `m.MAROON`
+- `m.MAROON_A`
+- `m.MAROON_B`
+- `m.MAROON_C`
+- `m.MAROON_D`
+- `m.MAROON_E`
+- `m.MEDIUM`
+- `m.MED_LARGE_BUFF`
+- `m.MED_SMALL_BUFF`
+- `m.NORMAL`
+- `m.OBLIQUE`
+- `m.ORANGE`
+- `m.ORIGIN`
+- `m.OUT`
+- `m.PALETTE`
+- `m.PI`
+- `m.PINK`
+- `m.PURE_BLUE`
+- `m.PURE_CYAN`
+- `m.PURE_GREEN`
+- `m.PURE_MAGENTA`
+- `m.PURE_RED`
+- `m.PURE_YELLOW`
+- `m.PURPLE`
+- `m.PURPLE_A`
+- `m.PURPLE_B`
+- `m.PURPLE_C`
+- `m.PURPLE_D`
+- `m.PURPLE_E`
+- `m.RED`
+- `m.RED_A`
+- `m.RED_B`
+- `m.RED_C`
+- `m.RED_D`
+- `m.RED_E`
+- `m.RESAMPLING_ALGORITHMS`
+- `m.RIGHT`
+- `m.SCALE_FACTOR_PER_FONT_POINT`
+- `m.SEMIBOLD`
+- `m.SEMILIGHT`
+- `m.SMALL_BUFF`
+- `m.START_X`
+- `m.START_Y`
+- `m.STRAIGHT_PATH_THRESHOLD`
+- `m.TAU`
+- `m.TEAL`
+- `m.TEAL_A`
+- `m.TEAL_B`
+- `m.TEAL_C`
+- `m.TEAL_D`
+- `m.TEAL_E`
+- `m.THIN`
+- `m.UL`
+- `m.ULTRABOLD`
+- `m.ULTRAHEAVY`
+- `m.ULTRALIGHT`
+- `m.UP`
+- `m.UR`
+- `m.WHITE`
+- `m.X_AXIS`
+- `m.YELLOW`
+- `m.YELLOW_A`
+- `m.YELLOW_B`
+- `m.YELLOW_C`
+- `m.YELLOW_D`
+- `m.YELLOW_E`
+- `m.Y_AXIS`
+- `m.Z_AXIS`

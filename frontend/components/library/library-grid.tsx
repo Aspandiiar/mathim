@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import { FilmIcon, SearchIcon, SearchXIcon, SparklesIcon, TriangleAlertIcon } from 'lucide-react'
 import { isTerminal, type Job } from '@/lib/api'
 import { formatDate, STATUS_LABELS } from '@/lib/format'
@@ -25,7 +24,7 @@ export function LibraryGrid() {
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
     return (jobs ?? []).filter(
-      (job:any) =>
+      (job) =>
         (filter === 'all' || job.status === filter) &&
         (!q || job.prompt.toLowerCase().includes(q)),
     )
@@ -111,7 +110,7 @@ export function LibraryGrid() {
         </Empty>
       ) : (
         <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((job:any) => (
+          {visible.map((job) => (
             <li key={job.id}>
               <LibraryItem job={job} />
             </li>
@@ -140,19 +139,9 @@ function LibraryItem({ job }: { job: Job }) {
       className="group flex flex-col gap-3 rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
     >
       <div className="relative aspect-video overflow-hidden rounded-xl border bg-muted">
-        {job.thumbnailUrl ? (
-          <Image
-            src={job.thumbnailUrl}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          />
-        ) : (
           <div className="flex size-full items-center justify-center text-muted-foreground">
             {isTerminal(job.status) ? <FilmIcon className="size-6" aria-hidden="true" /> : <Spinner />}
           </div>
-        )}
         <div className="absolute top-2 left-2">
           <StatusBadge job={job} />
         </div>

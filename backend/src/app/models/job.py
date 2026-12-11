@@ -28,7 +28,7 @@ class JobStatus(str, Enum):
     FIXING = "fixing"
     DONE = "done"
     FAILED = "failed"
-
+    UPLOADING = "uploading"
 
 class JobDifficulty(str, Enum):
     BEGINNER = "beginner"
@@ -125,4 +125,9 @@ class Job(Base):
 
     user: Mapped["User"] = relationship(
         back_populates="jobs",
+    )
+
+    video_key: Mapped[str | None] = mapped_column(
+        String(1024),
+        nullable=True,
     )

@@ -1,0 +1,41 @@
+{
+	admin off
+}
+
+{$SITE_ADDRESS} {
+	bind {$BIND_ADDRESS:0.0.0.0}
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+	}
+	request_body {
+		max_size 32KB
+	}
+	handle_path /api/* {
+		reverse_proxy {$API_UPSTREAM:api:8000} {
+			flush_interval -1
+		}
+	}
+	@video {
+		method GET HEAD
+		path_regexp ^/mathim-videos/jobs/[0-9a-f-]{36}/video\.mp4$
+		query X-Amz-Signature=*
+	}
+	handle @video {
+		header Content-Security-Policy "sandbox; default-src 'none'"
+		reverse_proxy {$STORAGE_UPSTREAM:storage:8333} {
+			header_up Host {$SIGNING_HOST}
+			header_up -Cookie
+			header_up -Authorization
+			header_down Cache-Control "private, no-store"
+			header_down Content-Type video/mp4
+		}
+	}
+	handle /mathim-videos/* {
+		respond 403
+	}
+	handle {
+		reverse_proxy {$WEB_UPSTREAM:web:3000}
+	}
+}

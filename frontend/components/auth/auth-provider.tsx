@@ -29,31 +29,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     
     async function checkAuth() {
-        console.log('[Auth] Checking session...')
-    
-        try {
+      try {
         const currentUser = await authApi.getMe()
-    
-        console.log('[Auth] User received:', currentUser)
-    
-        if (!cancelled) {
-            setUser(currentUser)
-        }
-        } catch (error) {
-        console.error('[Auth] Session check failed:', error)
-    
-        if (!cancelled) {
-            setUser(null)
-        }
-        } finally {
-        console.log('[Auth] Check finished. Cancelled:', cancelled)
-    
-        if (!cancelled) {
-            setIsLoading(false)
-        }
-        }
+        if (!cancelled) setUser(currentUser)
+      } catch {
+        if (!cancelled) setUser(null)
+      } finally {
+        if (!cancelled) setIsLoading(false)
+      }
     }
-  
 
     checkAuth()
 
